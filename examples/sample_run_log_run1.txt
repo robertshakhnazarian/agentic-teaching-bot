@@ -1,0 +1,81 @@
+Parsed 'RAG.pdf': 66 slides, ~2070 words, 66 retrieval chunks.
+📖 Reading and summarizing slides…
+🧩 Building concept map…
+🗓️ Drafting the timed teaching plan…
+🌐 Researching supporting material…
+🔎 Searching the web: RAG Technique tutorial; RETRON Model documentation; Dense Retrieval methods explained; REALM Model interactive demo
+🔍 Reviewing & revising the plan…
+✉️ Preparing preview…
+{
+ "total_seconds": 324.7,
+ "llm_calls": 9,
+ "llm_seconds": 298.3,
+ "completion_tokens": 5354,
+ "backend": "llamacpp",
+ "model": "qwen2.5-7b-instruct-q4_k_m",
+ "machine": "Darwin arm64",
+ "steps": [
+  [
+   "ingest",
+   0.29,
+   "ok"
+  ],
+  [
+   "summarize",
+   90.01,
+   "ok"
+  ],
+  [
+   "concept_map",
+   56.25,
+   "ok"
+  ],
+  [
+   "plan_draft",
+   55.9,
+   "ok"
+  ],
+  [
+   "research.queries",
+   2.01,
+   "ok"
+  ],
+  [
+   "research.search",
+   25.79,
+   "ok"
+  ],
+  [
+   "research.select",
+   16.86,
+   "ok"
+  ],
+  [
+   "revise.auto_checks",
+   null,
+   "warn"
+  ],
+  [
+   "revise.llm",
+   71.39,
+   "ok"
+  ],
+  [
+   "grounding",
+   null,
+   "ok"
+  ],
+  [
+   "email_draft",
+   6.22,
+   "ok"
+  ],
+  [
+   "done",
+   null,
+   "ok"
+  ]
+ ]
+}
+
+Wrote examples/sample_output.md

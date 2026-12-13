@@ -1,0 +1,81 @@
+Parsed 'RAG.pdf': 66 slides, ~2070 words, 66 retrieval chunks.
+📖 Reading and summarizing slides…
+🧩 Building concept map…
+🗓️ Drafting the timed teaching plan…
+🌐 Researching supporting material…
+🔎 Searching the web: RAG Dual-encoder approach NLP; BERT RAG implementation NLP; RETRO++ Off-the-shelf retrievers NLP; RAG RETRO++ comparison NLP
+🔍 Reviewing & revising the plan…
+✉️ Preparing preview…
+{
+ "total_seconds": 231.3,
+ "llm_calls": 9,
+ "llm_seconds": 210.1,
+ "completion_tokens": 4080,
+ "backend": "llamacpp",
+ "model": "qwen2.5-7b-instruct-q4_k_m",
+ "machine": "Darwin arm64",
+ "steps": [
+  [
+   "ingest",
+   0.27,
+   "ok"
+  ],
+  [
+   "summarize",
+   64.89,
+   "ok"
+  ],
+  [
+   "concept_map",
+   31.69,
+   "ok"
+  ],
+  [
+   "plan_draft",
+   39.66,
+   "ok"
+  ],
+  [
+   "research.queries",
+   2.87,
+   "ok"
+  ],
+  [
+   "research.search",
+   20.55,
+   "ok"
+  ],
+  [
+   "research.select",
+   16.09,
+   "ok"
+  ],
+  [
+   "revise.auto_checks",
+   null,
+   "warn"
+  ],
+  [
+   "revise.llm",
+   48.98,
+   "ok"
+  ],
+  [
+   "grounding",
+   null,
+   "ok"
+  ],
+  [
+   "email_draft",
+   6.25,
+   "ok"
+  ],
+  [
+   "done",
+   null,
+   "ok"
+  ]
+ ]
+}
+
+Wrote examples/sample_output.md

@@ -1,0 +1,92 @@
+Parsed 'RAG.pdf': 66 slides, ~2070 words, 66 retrieval chunks.
+📖 Reading and summarizing slides…
+🧩 Building concept map…
+🗓️ Drafting the timed teaching plan…
+🌐 Researching supporting material…
+🔎 Searching the web: RAG techniques NLP tutorials NLP retrieval-augmented generation; Sparse Retrieval NLP documentation; Dense Retrieval NLP lecture notes; REALM NLP interactive demos NLP retrieval-augmented generation
+🔍 Reviewing & revising the plan…
+🛠️ Adding concept checks and making exercises concrete…
+✉️ Preparing preview…
+{
+ "total_seconds": 335.7,
+ "llm_calls": 11,
+ "llm_seconds": 319.6,
+ "completion_tokens": 5869,
+ "backend": "llamacpp",
+ "model": "qwen2.5-7b-instruct-q4_k_m",
+ "machine": "Darwin arm64",
+ "steps": [
+  [
+   "ingest",
+   0.27,
+   "ok"
+  ],
+  [
+   "summarize",
+   124.61,
+   "ok"
+  ],
+  [
+   "concept_map",
+   58.91,
+   "ok"
+  ],
+  [
+   "plan_draft",
+   44.48,
+   "ok"
+  ],
+  [
+   "research.queries",
+   2.58,
+   "ok"
+  ],
+  [
+   "research.search",
+   15.44,
+   "ok"
+  ],
+  [
+   "research.select",
+   13.75,
+   "ok"
+  ],
+  [
+   "revise.auto_checks",
+   null,
+   "warn"
+  ],
+  [
+   "revise.llm",
+   53.78,
+   "ok"
+  ],
+  [
+   "repair.concept_check",
+   5.39,
+   "ok"
+  ],
+  [
+   "repair.exercise",
+   9.36,
+   "ok"
+  ],
+  [
+   "grounding",
+   null,
+   "ok"
+  ],
+  [
+   "email_draft",
+   7.08,
+   "ok"
+  ],
+  [
+   "done",
+   null,
+   "ok"
+  ]
+ ]
+}
+
+Wrote examples/sample_output.md

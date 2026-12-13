@@ -1,0 +1,20 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/
+logs/
+*.gguf
+eval/output_*.md
+# course slides are the lecturer's material - keep them out of the public repo
+examples/real_slides/
+*.tgz
+*.zip
+
+.DS_Store
+
+.Rhistory
+
+__MACOSX/

@@ -1,0 +1,305 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{font-family:sans-serif;max-width:900px;margin:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px}</style></head><body><h1>Introduction to Retrieval-Augmented Generation (RAG) Techniques</h1>
+<p><strong>Audience:</strong> 4th-year Data Science and Computer Science undergraduates, AUA College of Science and Engineering<br />
+<strong>Duration:</strong> 75 minutes<br />
+<strong>Language:</strong> English<br />
+<strong>Source slides:</strong> RAG.pdf (66 slides)<br />
+<strong>Generated:</strong> 2026-12-13 18:19 by AUA NLP Teaching Assistant Bot</p>
+<p>Source legend: 📑 S<n> = grounded in slide n · W<n> = web resource · 🧠 general = teacher's own knowledge, not in slides · ⚠️ weak = cited slide only weakly supports the text</p>
+<h2>Lecture summary</h2>
+<p>Retrieval-Augmented Generation (RAG) is a technique that enhances language models by incorporating external documents during generation, addressing the limitations of parametric models. The lecture covers various retrieval-augmented language models, including RAG, REALM, RETRO, RETRO++, and RePLUG, each with its own approach to integrating retrieval. RAG uses a retriever to select relevant documents, which the language model then conditions on for generation. REALM integrates retrieval during pretraining, while RETRO uses massive text for retrieval and integrates document encodings into the decoder. RETRO++ and RePLUG focus on fine-tuning retrieval systems to improve language models without training the LM. The lecture also discusses the trade-offs between fully end-to-end RAG models and naive RAG systems, highlighting the advantages and challenges of each approach.</p>
+<ul>
+<li>RAG enhances language models by integrating external documents during generation. [S32, S63]</li>
+<li>The retriever selects relevant documents, while the language model generates text conditioned on both the input and the retrieved documents. [S38, S48]</li>
+<li>RAG addresses the limitations of parametric language models, such as fixed knowledge and difficulty in modifying facts. [S4–S5]</li>
+<li>RAG can improve the model's ability to handle complex queries and provide more accurate and contextually relevant responses. [S19, S21]</li>
+<li>The approach involves a retriever that can be initialized with deep passage retrieval (DPR) BERT and a language model fine-tuned with retrieval augmentation. [S38, S42]</li>
+<li>REALM integrates retrieval during pretraining with BERT. [S42, S62]</li>
+<li>RETRO uses massive text for retrieval and integrates document encodings into the decoder. [S48, S50]</li>
+<li>RETRO++ and RePLUG focus on fine-tuning retrieval systems to improve language models without training the LM. [S53, S55]</li>
+<li>The lecture discusses the trade-offs between fully end-to-end RAG models and naive RAG systems, highlighting the advantages and challenges of each approach. [S56, S60]</li>
+<li>Various retrieval-augmented language models are covered, each with its own approach to integrating retrieval. [S40–S60]</li>
+</ul>
+<h2>Learning objectives</h2>
+<ol>
+<li>Explain the concept of Retrieval-Augmented Generation (RAG) and its importance in NLP.</li>
+<li>Compare and contrast different RAG techniques including Naive RAG, End-to-End RAG, and RETRO.</li>
+<li>Calculate TF-IDF scores for a small document set and rank the documents for a query.</li>
+</ol>
+<h2>Concept map</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG</td>
+<td>A technique that enhances language models by incorporating external documents during generation.</td>
+<td>S36, S38, S56</td>
+</tr>
+<tr>
+<td>Retriever</td>
+<td>A component that selects relevant documents for the language model to condition on.</td>
+<td>S38, S48</td>
+</tr>
+<tr>
+<td>REALM</td>
+<td>A model that integrates retrieval during pretraining with BERT.</td>
+<td>S42</td>
+</tr>
+<tr>
+<td>RETRO</td>
+<td>A model that uses massive text for retrieval and integrates document encodings into the decoder.</td>
+<td>S48, S50</td>
+</tr>
+<tr>
+<td>Retrieval-Augmented Generation</td>
+<td>The process of enhancing language models by integrating external documents during generation.</td>
+<td>S36</td>
+</tr>
+<tr>
+<td>Naive RAG</td>
+<td>A simpler approach to RAG that does not involve end-to-end training of the retrieval system.</td>
+<td>S56, S60</td>
+</tr>
+<tr>
+<td>RETRO</td>
+<td>A method that uses dense passage retrieval with BERT.</td>
+<td>S48–S52, S60</td>
+</tr>
+<tr>
+<td>Sparse Retrieval</td>
+<td>A retrieval method that uses techniques like TF-IDF and BM25.</td>
+<td>S11, S16</td>
+</tr>
+<tr>
+<td>BERT</td>
+<td>A pretrained language model used in various retrieval-augmented models.</td>
+<td>S18, S42</td>
+</tr>
+<tr>
+<td>End-to-End RAG</td>
+<td>A fully integrated approach to RAG that trains both the retriever and the language model together.</td>
+<td>S60</td>
+</tr>
+</tbody>
+</table>
+<p>Relations: RAG → <em>requires</em> → Retriever; RAG → <em>is part of</em> → Retrieval-Augmented Generation; Retriever → <em>example of</em> → Sparse Retrieval; Retriever → <em>example of</em> → RETRO; RETRO → <em>example of</em> → End-to-End RAG; Naive RAG → <em>contrasts with</em> → End-to-End RAG; REALM → <em>is part of</em> → Retrieval-Augmented Generation; RETRO → <em>is part of</em> → Retrieval-Augmented Generation; RETRO → <em>is part of</em> → Retrieval-Augmented Generation</p>
+<p><strong>Prerequisites:</strong> Understanding of basic NLP concepts and language models, Knowledge of retrieval methods like TF-IDF and BM25, Familiarity with BERT and other pretrained language models</p>
+<h2>Timed plan</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Min</th>
+<th>Activity</th>
+<th>Type</th>
+<th>What happens</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:06</td>
+<td>6</td>
+<td>Introduction to RAG</td>
+<td>lecture</td>
+<td>Introduce the concept of RAG and its significance in enhancing language models.</td>
+<td>📑 S36, S38</td>
+</tr>
+<tr>
+<td>0:06–0:15</td>
+<td>9</td>
+<td>Sparse vs Dense Retrieval</td>
+<td>lecture</td>
+<td>Discuss the differences between sparse and dense retrieval methods, focusing on TF-IDF and BERT.</td>
+<td>📑 S11, S16, S18</td>
+</tr>
+<tr>
+<td>0:15–0:19</td>
+<td>4</td>
+<td>Concept check: Sparse vs Dense Retrieval</td>
+<td>exercise</td>
+<td>Think-pair-share: What are the main differences between sparse and dense retrieval methods, and provide an example of when sparse retrieval might be more useful? (Answer: Sparse retrieval uses a sparse vector over a dictionary and is fast, interpretable, and requires no training, making it useful for exact matches like retrieving documents about a particular item. Dense retrieval, on the other hand, uses a vector in d-dimensional space and can understand semantic similarities, but it is slower and requires more resources.)</td>
+<td>📑 S11, S16, S18</td>
+</tr>
+<tr>
+<td>0:19–0:27</td>
+<td>8</td>
+<td>Naive RAG</td>
+<td>lecture</td>
+<td>Explain the concept of Naive RAG and its implementation without end-to-end training.</td>
+<td>📑 S56, S60</td>
+</tr>
+<tr>
+<td>0:27–0:35</td>
+<td>8</td>
+<td>End-to-End RAG</td>
+<td>lecture</td>
+<td>Describe the fully integrated approach of End-to-End RAG and its advantages and challenges.</td>
+<td>📑 S60</td>
+</tr>
+<tr>
+<td>0:35–0:39</td>
+<td>4</td>
+<td>Concept check: End-to-End RAG</td>
+<td>exercise</td>
+<td>Think-pair-share: What are two main advantages of the frozen/naive RAG approach compared to fully end-to-end RAG architectures? (Answer: Easier to implement and can incorporate very large LMs)</td>
+<td>📑 S60</td>
+</tr>
+<tr>
+<td>0:39–0:51</td>
+<td>12</td>
+<td>RETRO</td>
+<td>lecture</td>
+<td>Introduce the RETRO model and its unique features in retrieval-augmented generation.</td>
+<td>📑 S48, S50–S52, S60</td>
+</tr>
+<tr>
+<td>0:51–1:03</td>
+<td>12</td>
+<td>Exercise: Calculate TF-IDF Scores</td>
+<td>exercise</td>
+<td>Students solve Exercise 1 (see Exercises), then compare answers.</td>
+<td>📑 S13–S14</td>
+</tr>
+<tr>
+<td>1:03–1:09</td>
+<td>6</td>
+<td>Discussion</td>
+<td>discussion</td>
+<td>Discuss the practical implications of using different RAG techniques in real-world applications.</td>
+<td>📑 S36, S38, S48, S50, S60</td>
+</tr>
+<tr>
+<td>1:09–1:15</td>
+<td>6</td>
+<td>Recap</td>
+<td>recap</td>
+<td>Summarize the key points discussed in the class and clarify any doubts.</td>
+<td>🧠 general</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercises</h2>
+<h3>Exercise 1: Calculate TF-IDF Scores (12 min) 📑 S13–S14</h3>
+<p><strong>Task:</strong> For the document set d1='the model retrieves information', d2='information is retrieved by the model', and d3='the model uses TF-IDF for retrieval', calculate TF-IDF document scores for query 'model information'. Split on spaces and ignore punctuation; treat the hyphenated term 'TF-IDF' as one token. Use TF(t,d) = count(t in d) / number of tokens in d, IDF(t) = log10(3/df(t)), and score(d,q) = sum of TF(t,d) × IDF(t) over the query terms.</p>
+<p><strong>Expected answer:</strong> 'model' occurs in all three documents, so df(model)=3 and IDF(model)=log10(3/3)=0. 'information' occurs in d1 and d2, so df(information)=2 and IDF(information)=log10(3/2)≈0.1761. The document lengths are 4, 6, and 6 tokens. Scores: d1=(1/4×0)+(1/4×0.1761)≈0.0440; d2=(1/6×0)+(1/6×0.1761)≈0.0294; d3=(1/6×0)+(0×0.1761)=0. Ranking: d1 &gt; d2 &gt; d3.</p>
+<h2>Worked examples</h2>
+<ul>
+<li><strong>Naive RAG:</strong> A simple example where a query is used to retrieve a relevant document, which is then used to augment the language model's response.</li>
+</ul>
+<h2>Recap</h2>
+<p>Recap the main concepts of RAG techniques, their differences, and the practical implications of using them.</p>
+<h2>Homework / follow-up</h2>
+<p>Read the paper on RETRO and prepare a brief summary of its key contributions.</p>
+<h2>Supporting resources</h2>
+<ul>
+<li><strong>[W1] <a href="https://huggingface.co/docs/transformers/v4.26.1/en/model_doc/realm">REALM - Hugging Face</a></strong> <em>(REALM)</em> — Provides detailed documentation and examples of how REALM works, which is directly related to RAG techniques.</li>
+<li><strong>[W2] <a href="https://proceedings.mlr.press/v119/guu20a/guu20a.pdf">REALM: Retrieval-Augmented Language Model Pre-Training</a></strong> <em>(REALM)</em> — Offers a detailed paper explaining the effectiveness of REALM in open-domain question answering, which is a core concept in RAG.</li>
+<li><strong>[W3] <a href="https://github.com/DipankarDandapat/RAG-Demonstrator">GitHub - DipankarDandapat/RAG-Demonstrator: A fully working ...</a></strong> <em>(RAG)</em> — An interactive tool that visualizes and explains the RAG pipeline, helping students understand the process step-by-step.</li>
+<li><strong>[W4] <a href="https://ragplay.vercel.app/">RAG Playground - Interactive RAG Pipeline Visualization</a></strong> <em>(RAG)</em> — An interactive RAG pipeline visualization tool that allows students to explore and understand the components of RAG in real-time.</li>
+<li><strong>[W5] <a href="https://github.com/jszhanglab/rag-demo">GitHub - jszhanglab/rag-demo: An end-to-end Retrieval ...</a></strong> <em>(RAG)</em> — Demonstrates a production-oriented RAG system, providing insights into practical implementation and use cases.</li>
+</ul>
+<h2>Grounding report</h2>
+<p>10 of 11 plan items/exercises are supported by the cited slides (lexical support ≥ 0.12), 0 weakly supported, 1 from general knowledge. 5 external resources were verified as reachable.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cited slides</th>
+<th>Support</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction to RAG</td>
+<td>S36, S38</td>
+<td>0.12</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Sparse vs Dense Retrieval</td>
+<td>S11, S16, S18</td>
+<td>0.42</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Concept check: Sparse vs Dense Retrieval</td>
+<td>S11, S16, S18</td>
+<td>0.47</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Naive RAG</td>
+<td>S56, S60</td>
+<td>0.5</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>End-to-End RAG</td>
+<td>S60</td>
+<td>0.5</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Concept check: End-to-End RAG</td>
+<td>S60</td>
+<td>0.57</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>RETRO</td>
+<td>S48, S50–S52, S60</td>
+<td>0.25</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Exercise: Calculate TF-IDF Scores</td>
+<td>S13–S14</td>
+<td>0.18</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Discussion</td>
+<td>S36, S38, S48, S50, S60</td>
+<td>0.18</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>Recap</td>
+<td>—</td>
+<td>0.0</td>
+<td>general</td>
+</tr>
+<tr>
+<td>Calculate TF-IDF Scores</td>
+<td>S13–S14</td>
+<td>0.31</td>
+<td>slides</td>
+</tr>
+</tbody>
+</table>
+<h2>Revision log</h2>
+<ul>
+<li>Auto-check on draft: [auto-fixed] timed items added up to 65 min; rescaled to exactly 75 min</li>
+<li>Auto-check on draft: more than 25 consecutive minutes of pure lecturing</li>
+<li>Reviewer note: Adjusted the total time to 75 minutes by redistributing the minutes more evenly.</li>
+<li>Reviewer note: Ensured that each activity has a clear and measurable objective.</li>
+<li>Reviewer note: Added a well-specified exercise with an expected answer.</li>
+<li>Reviewer note: Removed unsupported claims and ensured content is grounded in the slides.</li>
+<li>Reviewer note: Maintained a logical order and included a final recap.</li>
+<li>Reviewer note: Inserted 2 short concept-check activities to break up long lecture blocks.</li>
+<li>Final automatic checks: all passed (timing = requested duration, valid slide refs, exercise with answer, recap).</li>
+</ul>
+<hr />
+<h3>Email preview</h3>
+<p><strong>Subject:</strong> Teaching package: Introduction to Retrieval-Augmented Generation (RAG) Techniques (75 min)</p>
+<p>Dear Instructor,</p>
+<p>I hope this message finds you well. The session titled "Introduction to Retrieval-Augmented Generation (RAG) Techniques" is scheduled for 4th-year Data Science and Computer Science undergraduates at the AUA College of Science and Engineering, lasting 75 minutes. The session will cover the concept of RAG, its importance in NLP, and compare different RAG techniques. Students will also calculate TF-IDF scores for a small document set and rank the documents for a query. The full teaching package, including objectives, timed plan, exercises, and resources, is attached below for your convenience.</p>
+<p>Best regards,
+AUA NLP Teaching Assistant Bot</p></body></html>
