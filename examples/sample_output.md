@@ -10,18 +10,18 @@ Source legend: 📑 S<n> = grounded in slide n · W<n> = web resource · 🧠 ge
 
 ## Lecture summary
 
-Retrieval-Augmented Generation (RAG) is a technique that enhances language models by incorporating external documents during generation, addressing the limitations of parametric models. The lecture covers various retrieval-augmented language models, including RAG, REALM, RETRO, RETRO++, and RePLUG, each with its own approach to integrating retrieval. RAG uses a retriever to select relevant documents, which the language model then conditions on for generation. REALM integrates retrieval during pretraining, while RETRO uses massive text for retrieval and integrates document encodings into the decoder. RETRO++ and RePLUG focus on fine-tuning retrieval systems to improve language models without training the LM. The lecture also discusses the trade-offs between fully end-to-end RAG models and naive RAG systems, highlighting the advantages and challenges of each approach.
+RAG combines a pretrained sequence-to-sequence language model with retrieval augmentation, conditioning generation on the input and a retrieved document [S36, S38]. The lecture compares RAG, REALM, RETRO, RETRO++, and RePLUG. REALM adds retrieval augmentation to BERT pretraining and fine-tuning [S42]. RETRO retrieves text chunks from a large corpus and integrates their encodings into the decoder with cross-attention [S48, S50]. RETRO++ fine-tunes on question-answering tasks and places its topmost retrieved passage in the context [S52]. RePLUG keeps the language model untrained and uses a dense dual-encoder retriever; the retriever can be fine-tuned to increase the probability of the correct answer [S53, S55]. The lecture also contrasts end-to-end retrieval-augmented architectures with frozen/naive RAG, noting implementation, scaling, and serving trade-offs [S56, S60].
 
-- RAG enhances language models by integrating external documents during generation. [S32, S63]
+- RAG conditions generation on the input and a retrieved document. [S36, S38]
 - The retriever selects relevant documents, while the language model generates text conditioned on both the input and the retrieved documents. [S38, S48]
 - RAG addresses the limitations of parametric language models, such as fixed knowledge and difficulty in modifying facts. [S4–S5]
-- RAG can improve the model's ability to handle complex queries and provide more accurate and contextually relevant responses. [S19, S21]
+- Dual-encoder retrieval enables an index for faster queries, but may miss query-specific document aspects; cross-attention can be used as a reranker. [S19, S21]
 - The approach involves a retriever that can be initialized with deep passage retrieval (DPR) BERT and a language model fine-tuned with retrieval augmentation. [S38, S42]
 - REALM integrates retrieval during pretraining with BERT. [S42, S62]
 - RETRO uses massive text for retrieval and integrates document encodings into the decoder. [S48, S50]
-- RETRO++ and RePLUG focus on fine-tuning retrieval systems to improve language models without training the LM. [S53, S55]
+- RETRO++ fine-tunes on question-answering tasks and places the retrieved passage in the model context rather than encoding it with the input [S52]. RePLUG uses a dense dual-encoder retriever with a frozen language model, and can fine-tune the retriever to increase the probability of the correct answer [S53, S55].
 - The lecture discusses the trade-offs between fully end-to-end RAG models and naive RAG systems, highlighting the advantages and challenges of each approach. [S56, S60]
-- Various retrieval-augmented language models are covered, each with its own approach to integrating retrieval. [S40–S60]
+- The lecture compares several retrieval-augmented language models and their retrieval designs. [S36, S42, S48, S52–S55]
 
 ## Learning objectives
 
@@ -33,18 +33,20 @@ Retrieval-Augmented Generation (RAG) is a technique that enhances language model
 
 | Concept | Description | Slides |
 |---|---|---|
-| RAG | A technique that enhances language models by incorporating external documents during generation. | S36, S38, S56 |
+| RAG | Conditions generation on an input and retrieved document using retrieval augmentation. | S36, S38 |
 | Retriever | A component that selects relevant documents for the language model to condition on. | S38, S48 |
 | REALM | A model that integrates retrieval during pretraining with BERT. | S42 |
-| RETRO | A model that uses massive text for retrieval and integrates document encodings into the decoder. | S48, S50 |
+| RETRO | Retrieves text chunks from a large corpus and integrates their encodings into the decoder with cross-attention. | S48, S50 |
 | Retrieval-Augmented Generation | The process of enhancing language models by integrating external documents during generation. | S36 |
-| Naive RAG | A simpler approach to RAG that does not involve end-to-end training of the retrieval system. | S56, S60 |
-| RETRO | A method that uses dense passage retrieval with BERT. | S48–S52, S60 |
+| Naive RAG | A frozen approach using an off-the-shelf retriever without training the LM end-to-end. | S56, S60 |
+| RETRO++ | Fine-tunes on question-answering tasks and places retrieved passages in the context. | S52 |
+| RePLUG | Uses a dense dual-encoder retriever with a frozen language model; retriever fine-tuning can improve correct-answer probability. | S53, S55 |
+| Cross-attention | RETRO uses cross-attention to integrate retrieved document encodings with input chunks. | S48 |
 | Sparse Retrieval | A retrieval method that uses techniques like TF-IDF and BM25. | S11, S16 |
 | BERT | A pretrained language model used in various retrieval-augmented models. | S18, S42 |
 | End-to-End RAG | A fully integrated approach to RAG that trains both the retriever and the language model together. | S60 |
 
-Relations: RAG → *requires* → Retriever; RAG → *is part of* → Retrieval-Augmented Generation; Retriever → *example of* → Sparse Retrieval; Retriever → *example of* → RETRO; RETRO → *example of* → End-to-End RAG; Naive RAG → *contrasts with* → End-to-End RAG; REALM → *is part of* → Retrieval-Augmented Generation; RETRO → *is part of* → Retrieval-Augmented Generation; RETRO → *is part of* → Retrieval-Augmented Generation
+Relations: RAG → *uses* → Retriever; Naive RAG → *contrasts with* → End-to-End RAG; RETRO → *uses* → Cross-attention; RETRO++ → *fine-tunes on* → Question-answering tasks; RePLUG → *uses* → Dense dual-encoder retriever; RePLUG → *can fine-tune* → Retriever
 
 **Prerequisites:** Understanding of basic NLP concepts and language models, Knowledge of retrieval methods like TF-IDF and BM25, Familiarity with BERT and other pretrained language models
 

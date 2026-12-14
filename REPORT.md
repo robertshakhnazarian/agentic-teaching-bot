@@ -6,27 +6,27 @@
 The bot turns lecture slides into a teaching package that an instructor can use. The package has a summary,
 a concept map, measurable learning objectives, a timed plan, concrete exercises with expected answers,
 checked web resources with justifications, a grounding report and a professional email. The email is sent
-only after the user approves a preview in Telegram. Everything runs on a **local LLM** (llama.cpp on a MacBook).
+only after the user approves a preview in Telegram. Everything runs on a **local LLM** (llama.cpp).
 The design favors **clear, debuggable behavior** over large frameworks. The agent is an explicit finite-state
 machine of plain Python functions, every step is traced, and every LLM output is checked by code.
 
 ## 2. Architecture
 ```
-Telegram Bot API ─► bot.py (commands, parameter dialog, preview with inline buttons)
-                       │  Session per chat: IDLE → SLIDES_READY → RUNNING → PREVIEW → APPROVED → SENT (+ERROR)
-                       ▼
-                agents/orchestrator.py ── llm_backend.generate()/generate_json() ─► llama.cpp | vLLM
-                  │ 1 ingest       → tools/slides.py: parse PDF/PPTX, chunk, BM25 index
-                  │ 2 summarize    → LLM map-reduce over slide batches with [S#] tags
-                  │ 3 concept_map  → LLM; spelling repair; cited slides must mention the concept
-                  │ 4 plan_draft   → retrieval per concept (RAG) + LLM
-                  │ 5 research     → LLM writes queries → tools/web_search.py → relevance filter → LLM picks by index
-                  │ 6 revise       → code checks (timing, slide refs, exercise, recap) + LLM critic/rewriter
-                  │ 6b repair      → LLM concept checks; LLM rewrites weak exercises; code-built fallback exercise
-                  │ 7 grounding    → code: lexical support of every item by its cited slides
-                  │ 8 render/email → Markdown package + LLM email body → PREVIEW
-                  └ send           → tools/email.py, only after explicit approval
-                  every step → tools/logger.py (JSONL trace, /status, dashboard.py)
+Telegram Bot API -> bot.py (commands, parameter dialog, preview and approval)
+                         |
+                         v
+                agents/orchestrator.py -> llm_backend -> llama.cpp or vLLM
+                  | 1 ingest       -> tools/slides.py: parse, chunk and index slides
+                  | 2 summarize    -> LLM map-reduce with slide citations
+                  | 3 concept map  -> LLM plus spelling and citation checks
+                  | 4 plan draft   -> retrieve slide context, then draft a plan
+                  | 5 research     -> search, filter results and select sources
+                  | 6 revise       -> code checks plus LLM critique and rewrite
+                  | 6b repair      -> targeted fixes and a code-built fallback exercise
+                  | 7 grounding    -> measure support for each cited slide
+                  | 8 render/email -> make package and preview
+                  + send           -> email only after explicit approval
+                  every step       -> tools/logger.py -> JSONL, /status, dashboard.py
 ```
 **Why a state machine and not a free ReAct loop?** The task always runs in the same order. With a 7B model,
 a free tool-calling loop often calls tools in a bad order or loops forever. A fixed pipeline keeps the
@@ -41,8 +41,7 @@ LLM work runs in `asyncio.to_thread`, so the bot stays responsive, and progress 
 the worker thread.
 
 ## 3. Model choice and backend
-**Submitted system:** `llama-server` (llama.cpp via Homebrew, Metal) on a MacBook Air (Apple Silicon,
-16 GB RAM), started with `bash scripts/start_llm.sh`.
+**Submitted system:** `llama-server` (llama.cpp via Homebrew, Metal), started with `bash scripts/start_llm.sh`. The run logs identify the platform as `Darwin arm64`; they do not record the Mac model or RAM.
 
 | | Submitted: llama.cpp | Supported alternative: vLLM (GPU) |
 |---|---|---|
@@ -100,7 +99,7 @@ I could not measure vLLM because I have no NVIDIA GPU. `eval/bench_backends.py` 
 | `tests/test_regressions.py` | Unsolvable or off-topic exercises are replaced; concept slides must mention the concept; parameter changes and outdated buttons cannot send an old package; busy sessions, failed regeneration and photo uploads are handled |
 
 ### 6.2 Real runs: DS 233 Lecture 9 *RAG* (66 slides, ~2,070 words), 75 min, English
-I ran the full pipeline four times with the real model. Between runs I fixed the weaknesses each run exposed.
+I ran the full pipeline five times with the real model. Between runs I fixed the weaknesses each run exposed. Runs 1–4 are summarized below; run 5 is the final-audience sample.
 All four outputs are in `examples/` (`sample_output_run1..4.md`). In these development runs the audience was set to
 3rd-year Data Science by mistake; the course audience is 4th-year Data Science and Computer Science students.
 
@@ -129,10 +128,7 @@ What each run exposed and how I fixed it:
 
 **Run 5 (final-audience sample, 2026-12-13):** The pipeline completed in 404.1 s with 12 LLM calls (382.6 s in the
 LLM, 5,073 completion tokens), using `qwen2.5-7b-instruct-q4_k_m`. The run log records `Darwin arm64`; it does not
-record the Mac model or RAM. The generated package uses the corrected 4th-year CSE audience. Manual review caught an
-incorrect TF-IDF answer key: the model assigned nonzero IDF to a term present in all documents and ranked terms rather
-than documents. The example output was corrected and checked by hand. This run shows why generated teaching content
-still needs human review; the run log records the original generation before the manual correction.
+record the Mac model or RAM. The generated package uses the corrected 4th-year CSE audience. Manual review corrected the TF-IDF answer key, which had assigned nonzero IDF to a term present in all documents and ranked terms rather than documents. Review also corrected the RETRO++/RePLUG descriptions and slide citations, and removed duplicate or inaccurate concept-map relations. The submitted sample contains these editorial corrections; the run log preserves the original generation. This run shows why generated teaching content still needs human review.
 
 ### 6.3 Grounding check
 Each plan item and exercise is labeled:
@@ -143,7 +139,7 @@ Each plan item and exercise is labeled:
 Links are labeled W1…Wn. In run 3, 7 of 9 items were grounded. "Example: Inverse Cloze Task" was **correctly flagged weak**:
 it cites S36–S41, but the Inverse Cloze Task is on S23.
 
-**Manual spot check (run 3) against the slide text: 4 of 5 claims correct.**
+**Manual spot check (run 3) against the slide text: 5 of 6 claims correct.**
 - ✅ "400M BART with a 21M-chunk Wikipedia data store, matching 11B models" (S40)
 - ✅ "initialized with DPR BERT and pretrained BART" (S38)
 - ✅ "a single retrieved document as the latent factor" (S36)
@@ -198,6 +194,5 @@ generation took about 3.9–6.7 minutes. Over 90% of the time is spent in the LL
   rate-limit (HTTP 429). This is handled by provider fallback.
 
 **Use of AI tools and sources.** The code, prompts and this report were developed with the help of an AI assistant
-(Claude), as permitted for this assignment. I ran, tested and reviewed everything, and all five real runs above were
-executed on my machine. Libraries: python-telegram-bot, openai-python, pypdf, python-pptx, ddgs, httpx, llama.cpp,
+(Claude), as permitted for this assignment. I ran, tested and reviewed the implementation. The available logs do not establish whether all five real runs were executed on this same machine. Libraries: python-telegram-bot, openai-python, pypdf, python-pptx, ddgs, httpx, llama.cpp,
 Qwen2.5. Inspiration: ArmLLM agents materials (github.com/osoblanco/ArmLLM).

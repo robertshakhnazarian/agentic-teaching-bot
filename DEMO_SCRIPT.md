@@ -1,19 +1,22 @@
-# Demo video script (about 3–4 minutes)
+# Demo video script (about 2–3 minutes)
 
-Record with **Cmd+Shift+5 → Record Selected Portion** (screen + mic). Put Telegram on the left and the
-terminal (or `logs/dashboard.html`) on the right.
+Record with **Cmd+Shift+5 → Record Selected Portion**. Keep Telegram and one or two Terminal windows visible. Do one practice run first; do not show your `.env`, bot token, App Password, private inbox details, or other chats.
 
-| # | What to show | What to say |
-|---|---|---|
-| 1 | Terminal: `llama-server` running, then `curl localhost:8080/v1/models` | "The model is Qwen2.5-7B-Instruct Q4_K_M, running locally with llama.cpp on my Mac (Metal). No cloud API." |
-| 2 | Telegram: `/start`, then `/help` | "These are the bot's commands." |
-| 3 | Send a `.docx` file, then a photo | "Bad files are rejected with a clear message." (failure test) |
-| 4 | Send the real lecture PDF | "It parsed N slides into retrieval chunks." |
-| 5 | `/plan`, answer duration `75`, audience, `English`, then type `wrong-email` before the real address | "Invalid emails are refused." (failure test) |
-| 6 | Progress messages appear | "Summary → concept map → plan grounded in retrieved slides → web search → review/revision." |
-| 7 | Preview + `teaching_package.md` | Point at the timed plan adding up to 75 min, the [S#] slide references, the links, the grounding table |
-| 7b | `/research` | "These are the supporting web resources." |
-| 8 | `/send` **before** pressing approve | "Nothing is sent without confirmation. The bot shows the preview again." |
-| 9 | Press **✅ Approve & send**, then show the email in your inbox with attachments | "The email arrives with .md and .html attachments." |
-| 10 | `/status` and `python dashboard.py` → open `logs/dashboard.html` | "Every agent step is logged with its timing." |
-| 11 | Stop the bot, run `SEARCH_PROVIDERS=none python bot.py`, send the slides, then `/plan` | "If web search fails, the package is still built and says so." (failure test) |
+## Main demonstration
+
+1. Show the model server running in Terminal 1. In Terminal 2, from the project folder, run `curl -s http://localhost:8080/v1/models`, then `bash scripts/start_bot.sh`. Say: “The language model runs locally through llama.cpp.”
+2. In Telegram, show `/start` and `/help`.
+3. Send one unsupported `.docx` file and one photo; show that each is rejected.
+4. Send `examples/real_slides/RAG.pdf`. Show the parsed slide count.
+5. Send `/plan`. Answer duration `75`, audience `4th-year Data Science and Computer Science undergraduates, AUA College of Science and Engineering`, language `English`, then an invalid email followed by your own email address.
+6. Show a couple of progress messages, then the preview and attached `teaching_package.md`. Point to the 75-minute plan, exercise answer, and slide references.
+7. Send `/research` and show the resources. Send `/send` before approval and show that it asks for confirmation. Press **Approve & send**. If email is configured with `EMAIL_DRY_RUN=0`, show the resulting email and attachments without revealing private details. If using `EMAIL_DRY_RUN=1`, show the `.eml` output in `logs/outbox` instead; it is not delivered to an inbox.
+8. Show `/status`. Optionally open `logs/dashboard.html` after running `python dashboard.py`.
+
+## Optional failure case (add 20–30 seconds)
+
+Stop the bot with Ctrl+C. Restart from the project folder with `SEARCH_PROVIDERS=none python bot.py`. Upload `examples/sample_slides.pdf`, then send `/research`. Show the “Web search failed or returned nothing usable” message. This verifies the search-failure path without rerunning the full plan.
+
+## Finish
+
+Stop screen recording. Join multiple clips in QuickTime with **Edit → Add Clip to End**. Watch the exported video once to check that the text is readable and no secret is visible. Save the final video in the submission folder.

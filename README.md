@@ -125,7 +125,13 @@ examples/              sample slides (+ generator) and sample output
 REPORT.md              design report
 ```
 
-## 7. Credits
+## 7. Project documents
+
+- [Design report (PDF)](Report.pdf) and [editable report](REPORT.md).
+- [Reviewed RAG sample package](examples/sample_output.md) with [HTML version](examples/sample_output.html).
+- [Demo recording guide](DEMO_SCRIPT.md).
+
+## 8. Credits
 Inspired by the ArmLLM agents materials (github.com/osoblanco/ArmLLM/tree/main/2025/Agents).
 Libraries: python-telegram-bot, openai-python, pypdf, python-pptx, ddgs, httpx, vLLM, llama.cpp.
 Parts of the code were written with help from an AI assistant (Claude). I reviewed and tested all of it (see REPORT.md §7).
